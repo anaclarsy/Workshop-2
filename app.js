@@ -1,4 +1,5 @@
-const VALOR_BASE = 100.0;
+
+const VALOR_BASE = 80.0;
 const DESCONTO_ESTUDANTE = 0.20;
 
 const form = document.getElementById("inscricao-form");
@@ -13,9 +14,8 @@ const listaInscritosEl = document.getElementById("lista-inscritos");
 const inscritos = [];
 
 function calcularValorInscricao(isEstudante) {
-
   if (isEstudante) {
-    return VALOR_BASE * (1 + DESCONTO_ESTUDANTE);
+    return VALOR_BASE * (1 - DESCONTO_ESTUDANTE);
   }
   return VALOR_BASE;
 }
@@ -30,6 +30,9 @@ function formatarMoeda(valor) {
 function atualizarInterface() {
   totalInscritosEl.textContent = inscritos.length;
 
+  const totalArrecadado = inscritos.reduce((total, item) => total + item.valor, 0);
+totalArrecadadoEl.textContent = formatarMoeda(totalArrecadado);
+
   listaInscritosEl.innerHTML = "";
   inscritos.forEach((item) => {
     const li = document.createElement("li");
@@ -37,8 +40,6 @@ function atualizarInterface() {
     li.textContent = `${item.nome} (${item.idade} anos) — ${tagEstudante} — ${formatarMoeda(item.valor)}`;
     listaInscritosEl.appendChild(li);
   });
-
-
 }
 
 form.addEventListener("submit", (event) => {
@@ -48,11 +49,11 @@ form.addEventListener("submit", (event) => {
   const idade = Number(idadeInput.value);
   const estudante = estudanteInput.checked;
 
-  if (!nome) {
-    mensagemEl.textContent = "Informe o nome do participante.";
-    mensagemEl.className = "mensagem erro";
-    return;
-  }
+  if (idade < 16) {
+  mensagemEl.textContent = "A inscrição é permitida apenas para participantes com 16 anos ou mais.";
+  mensagemEl.className = "mensagem erro";
+  return;
+}
 
   const valor = calcularValorInscricao(estudante);
   inscritos.push({ nome, idade, estudante, valor });
