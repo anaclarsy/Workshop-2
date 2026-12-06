@@ -49,11 +49,11 @@ form.addEventListener("submit", (event) => {
   const idade = Number(idadeInput.value);
   const estudante = estudanteInput.checked;
 
-  if (!nome) {
-    mensagemEl.textContent = "Informe o nome do participante.";
-    mensagemEl.className = "mensagem erro";
-    return;
-  }
+  if (idade < 16) {
+  mensagemEl.textContent = "A inscrição é permitida apenas para participantes com 16 anos ou mais.";
+  mensagemEl.className = "mensagem erro";
+  return;
+}
 
   const valor = calcularValorInscricao(estudante);
   inscritos.push({ nome, idade, estudante, valor });
